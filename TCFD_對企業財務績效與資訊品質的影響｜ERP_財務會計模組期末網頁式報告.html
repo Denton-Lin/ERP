@@ -1,0 +1,1698 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="haven">
+  <title>TCFD 對企業財務績效與資訊品質的影響｜中央大學 ERP 財務會計第 5 組期末報告</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&family=Hanken+Grotesk:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Sans+TC:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Haven: Page and surfaces */
+      --background: #f5f6f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #e3ebe2;
+      --surface-container-high: #dbe2dd;
+
+      /* Ink */
+      --on-surface: #23272a;
+      --on-surface-variant: #5c6468;
+
+      /* Rules */
+      --outline: #c9d0cc;
+      --outline-variant: #dde2df;
+
+      /* Accents */
+      --primary: #3c5a6e;
+      --on-primary: #ffffff;
+      --primary-container: #e2e9ee;
+      --on-primary-container: #2a4152;
+      --secondary: #4f6b53;
+      --tertiary: #5f7c63;
+      --error: #a63d32;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #3c5a6e;
+      --data-2: #5f7c63;
+      --data-3: #a8694a;
+      --data-4: #8a7a68;
+      --data-context: #c3cac6;
+
+      /* Fonts (Haven + Noto Sans TC for Traditional Chinese) */
+      --font-headline: 'Outfit', 'Noto Sans TC', sans-serif;
+      --font-body: 'Hanken Grotesk', 'Noto Sans TC', sans-serif;
+      --font-label: 'Outfit', 'Noto Sans TC', sans-serif;
+
+      /* Shape */
+      --rounded: 0.375rem;
+      --rounded-lg: 0.5rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --hairline: 1px solid var(--outline-variant);
+      --hairline-control: 1px solid var(--outline);
+      --elevation: none;
+
+      /* Shared semantic tokens */
+      --positive: #3b6e52;
+      --warning: #8f6324;
+      --focus: #3c5a6e;
+
+      /* Narrative type scale */
+      --display-size: clamp(2rem, 1.3rem + 2.4vw, 3.125rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.2vw, 2.05rem);
+      --subhead-size: clamp(1.125rem, 1.02rem + 0.4vw, 1.35rem);
+      --body-size: clamp(1rem, 0.96rem + 0.15vw, 1.08rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.1vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Typography */
+    .headline {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      letter-spacing: -0.01em;
+      line-height: 1.22;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .headline strong, .headline b {
+      font-weight: 600;
+    }
+
+    .display-title {
+      font-size: var(--display-size);
+      margin-top: var(--space-sm);
+      margin-bottom: var(--space-sm);
+    }
+
+    .section-title {
+      font-size: var(--headline-size);
+      margin-top: var(--space-xs);
+      margin-bottom: var(--space-sm);
+    }
+
+    .subhead {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 500;
+      line-height: 1.35;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm) 0;
+    }
+
+    .label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: 0;
+      text-transform: none;
+      color: var(--on-surface-variant);
+      display: block;
+    }
+
+    .caption-sage {
+      font-family: var(--font-body);
+      font-weight: 500;
+      color: var(--secondary);
+      margin: var(--space-xs) 0 0 0;
+      font-size: var(--subhead-size);
+      line-height: 1.5;
+    }
+
+    .prose {
+      max-width: 65ch;
+      margin: 0 0 var(--space-md) 0;
+      color: var(--on-surface);
+    }
+
+    .prose-muted {
+      max-width: 65ch;
+      margin: 0 0 var(--space-md) 0;
+      color: var(--on-surface-variant);
+      font-size: 0.96rem;
+    }
+
+    .num {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Hairline panels (Haven Treatment #2 — zero shadows, no nested panels) */
+    .panel {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--elevation);
+      padding: var(--space-lg);
+    }
+
+    .panel-sage {
+      background: var(--surface-container);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--elevation);
+      padding: var(--space-lg);
+    }
+
+    /* Section divide (Haven Treatment #5) */
+    .section-block + .section-block {
+      border-top: var(--hairline);
+      padding-top: var(--space-2xl);
+      margin-top: var(--space-lg);
+    }
+
+    /* Course metadata & Navigation */
+    .course-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm) var(--space-lg);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--hairline);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+      background: var(--surface-container);
+      color: var(--secondary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+    }
+
+    .tag-slate {
+      display: inline-flex;
+      align-items: center;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+    }
+
+    .toc-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm) var(--space-lg);
+      margin-top: var(--space-lg);
+      padding: var(--space-sm) 0;
+      border-top: var(--hairline);
+      border-bottom: var(--hairline);
+    }
+
+    .toc-link {
+      color: var(--on-surface-variant);
+      text-decoration: none;
+      font-family: var(--font-label);
+      font-size: 0.9rem;
+      font-weight: 500;
+      padding: var(--space-xs) 0;
+      border-bottom: 2px solid transparent;
+      transition: color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .toc-link:hover, .toc-link.is-active {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+    }
+
+    /* Grids */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .asymmetric-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+      margin: var(--space-lg) 0;
+    }
+
+    .kpi-value {
+      font-family: var(--font-headline);
+      font-size: clamp(1.65rem, 1.35rem + 1vw, 2.25rem);
+      font-weight: 500;
+      color: var(--on-surface);
+      line-height: 1.15;
+      margin: var(--space-xs) 0;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .kpi-value.is-positive { color: var(--positive); }
+    .kpi-value.is-negative { color: var(--error); }
+
+    /* Interactive Controls */
+    .control-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: end;
+      justify-content: space-between;
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--hairline);
+    }
+
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .btn {
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--hairline-control);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .btn:hover {
+      background: var(--surface-container-high);
+    }
+
+    .btn.is-selected {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .btn.is-selected:hover {
+      background: var(--on-primary-container);
+    }
+
+    /* Charts */
+    .chart-wrap {
+      position: relative;
+      min-height: 360px;
+      height: 380px;
+      width: 100%;
+    }
+
+    .chart-legend-note {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    .swatch-item {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .swatch-box {
+      width: 12px;
+      height: 12px;
+      border-radius: 2px;
+      display: inline-block;
+    }
+
+    .swatch-1 { background: var(--data-1); }
+    .swatch-2 { background: var(--data-2); }
+    .swatch-3 { background: var(--data-3); }
+    .swatch-context { background: var(--data-context); }
+
+    /* Tables */
+    .table-scroll {
+      overflow-x: auto;
+      width: 100%;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+
+    th, td {
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--hairline);
+      vertical-align: top;
+    }
+
+    th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface-variant);
+      border-bottom: 1px solid var(--outline);
+      white-space: nowrap;
+    }
+
+    td.num-cell, th.num-cell {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    tbody tr {
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+
+    tbody tr:hover {
+      background-color: var(--surface-container-high);
+    }
+
+    /* Timeline (Chua 2022 regulatory evolution) */
+    .timeline-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-md);
+      margin: var(--space-lg) 0;
+    }
+
+    .timeline-step {
+      border-top: 2px solid var(--outline);
+      padding-top: var(--space-sm);
+    }
+
+    .timeline-step.is-key {
+      border-top-color: var(--primary);
+    }
+
+    .timeline-year {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--primary);
+      margin-bottom: var(--space-xs);
+    }
+
+    /* Perspectives layout */
+    .perspectives-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-lg);
+      margin-top: var(--space-md);
+    }
+
+    .perspective-card.is-hidden {
+      display: none;
+    }
+
+    .perspective-card.is-focused {
+      border-color: var(--primary);
+      grid-column: 1 / -1;
+    }
+
+    .bullet-list {
+      margin: var(--space-sm) 0 0 0;
+      padding-left: 1.2rem;
+    }
+
+    .bullet-list li {
+      margin-bottom: var(--space-xs);
+    }
+
+    /* NotebookLM Conversation Explorer */
+    .dialogue-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 260px) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .dialogue-stage {
+      border-left: var(--hairline);
+      padding-left: var(--space-lg);
+    }
+
+    .round-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .round-btn {
+      text-align: left;
+      min-height: 48px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--hairline-control);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .round-btn:hover {
+      background: var(--surface-container-high);
+    }
+
+    .round-btn.is-selected {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      color: var(--on-primary-container);
+    }
+
+    .round-btn-num {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--secondary);
+      display: block;
+    }
+
+    .round-btn.is-selected .round-btn-num {
+      color: var(--primary);
+    }
+
+    .dialogue-qa-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--secondary);
+      margin-bottom: var(--space-xs);
+    }
+
+    .dialogue-divider {
+      border: 0;
+      border-top: var(--hairline);
+      margin: var(--space-md) 0;
+    }
+
+    /* Mind Map SVG container */
+    .mindmap-box {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    .mindmap-svg {
+      width: 100%;
+      min-width: 680px;
+      height: auto;
+      display: block;
+    }
+
+    .mm-line {
+      stroke: var(--outline);
+      stroke-width: 1.5;
+      fill: none;
+    }
+
+    .mm-node-root {
+      fill: var(--primary);
+    }
+
+    .mm-node-branch {
+      fill: var(--surface-container-low);
+      stroke: var(--primary);
+      stroke-width: 1.5;
+    }
+
+    .mm-node-leaf {
+      fill: var(--background);
+      stroke: var(--outline);
+      stroke-width: 1;
+    }
+
+    .mm-text-root {
+      fill: var(--on-primary);
+      font-family: var(--font-headline);
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .mm-text-branch {
+      fill: var(--on-surface);
+      font-family: var(--font-headline);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .mm-text-leaf {
+      fill: var(--on-surface-variant);
+      font-family: var(--font-body);
+      font-size: 11.5px;
+      font-weight: 400;
+    }
+
+    /* Collapsible details for methodology & glossary */
+    details.method-details {
+      border-top: var(--hairline);
+      padding-top: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+
+    details.method-details summary {
+      cursor: pointer;
+      font-family: var(--font-label);
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--primary);
+      padding: var(--space-xs) 0;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+    }
+
+    /* Footer */
+    .report-footer {
+      border-top: var(--hairline);
+      padding-top: var(--space-xl);
+      margin-top: var(--space-xl);
+      font-size: 0.9rem;
+      color: var(--on-surface-variant);
+    }
+
+    .ref-list {
+      padding-left: 1.25rem;
+      margin: var(--space-sm) 0 0 0;
+    }
+
+    .ref-list li {
+      margin-bottom: var(--space-xs);
+    }
+
+    /* Subtle reveal animation */
+    .fade-section {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+
+    @media (max-width: 780px) {
+      .asymmetric-grid, .dialogue-layout {
+        grid-template-columns: 1fr;
+      }
+      .dialogue-stage {
+        border-left: 0;
+        border-top: var(--hairline);
+        padding-left: 0;
+        padding-top: var(--space-md);
+      }
+      .round-list {
+        flex-direction: row;
+        overflow-x: auto;
+        padding-bottom: var(--space-xs);
+      }
+      .round-btn {
+        min-width: 170px;
+        flex: 0 0 auto;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        grid-template-columns: 1fr;
+        padding: var(--space-md);
+      }
+      .panel, .panel-sage {
+        padding: var(--space-md);
+      }
+      .chart-wrap {
+        min-height: 320px;
+        height: 340px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+    <!-- HEADER / OVERVIEW -->
+    <header id="overview">
+      <div class="course-meta">
+        <span>國立中央大學 115 學年度第 1 學期｜ERP 財務會計模組課程</span>
+        <span>第 5 組｜組員：楊舜硯、林致宇、林楷哲、林鉦哲</span>
+      </div>
+
+      <h1 class="headline display-title">TCFD 對企業<strong>財務績效與資訊品質</strong>的影響</h1>
+      <p class="caption-sage">從揭露型態實證定價、準則三方對話到跨國融資成本與漂綠檢驗之綜合分析</p>
+
+      <nav class="toc-nav" aria-label="報告章節目錄">
+        <a class="toc-link is-active" href="#overview">00 研究脈絡與選題</a>
+        <a class="toc-link" href="#paper-1">01 文獻一：揭露型態與財務績效</a>
+        <a class="toc-link" href="#paper-2">02 文獻二：實施挑戰與三方觀點</a>
+        <a class="toc-link" href="#synthesis">03 跨文獻比較與補充文獻</a>
+        <a class="toc-link" href="#notebooklm">04 NotebookLM 對話、心智圖與反思</a>
+      </nav>
+    </header>
+
+    <!-- CONTEXT & MOTIVATION -->
+    <section aria-label="研究背景與選文緣由">
+      <div class="card-grid">
+        <article class="panel">
+          <span class="label">選取兩篇核心文章的緣由</span>
+          <h2 class="subhead" style="margin-top: var(--space-xs);">實證定價與準則治理的互補視角</h2>
+          <p class="prose-muted" style="margin-bottom: 0;">
+            本組鎖定「財務會計創新議題：TCFD 與會計相關議題」，選取 Keeley 等人（2026）探討日本強制揭露下「量化與質化資訊」對財務績效的因果實證，搭配 Chua（2022）澳洲會計準則委員會（AASB）對談紀錄，完整連結資本市場反應與準則制定、企業編製及外部確信三大面向。
+          </p>
+        </article>
+
+        <article class="panel">
+          <span class="label">研究背景與動機</span>
+          <h2 class="subhead" style="margin-top: var(--space-xs);">從自願建議邁向 IFRS S2 強制揭露</h2>
+          <p class="prose-muted" style="margin-bottom: 0;">
+            自金融穩定委員會（FSB）於 2017–2018 年發布 TCFD 架構後，國際永續準則理事會（ISSB）已將其正式納入 IFRS S2 氣候相關揭露準則。然而，企業揭露究竟是能降低資金成本的實質承諾，抑或淪為缺乏數據支撐的「漂綠敘述」，亟待實證釐清。
+          </p>
+        </article>
+
+        <article class="panel">
+          <span class="label">研究目的與方法</span>
+          <h2 class="subhead" style="margin-top: var(--space-xs);">跨五篇文獻之 NotebookLM 協作梳理</h2>
+          <p class="prose-muted" style="margin-bottom: 0;">
+            以 2 篇 SSCI/SCI 核心文獻為主軸，輔以 3 篇涵蓋跨國外部融資、系統性文獻回顧與銀行業 NLP 文本分析之相關文獻，透過 NotebookLM 進行五輪跨文本提問與知識圖譜建構，評估 TCFD 對企業獲利、估值、融資成本與財報資訊品質的實質影響。
+          </p>
+        </article>
+      </div>
+
+      <div class="panel-sage" style="margin-top: var(--space-lg);">
+        <span class="label" style="color: var(--secondary);">核心報告主軸摘要</span>
+        <p class="prose" style="margin-top: var(--space-xs); margin-bottom: 0; max-width: none;">
+          綜合五篇文獻實證：<strong>資訊精確度比揭露篇幅更關鍵</strong>。純粹的質化敘述無法顯著改善企業估值或資金成本，甚至在短期內與較低的資產報酬率相關；唯有具可驗證性、結合產業財務重大性（SASB）的<strong>量化指標與 Scope 3 實績</strong>，方能在長期顯著壓低權益資金成本（CoE）與加權平均資金成本（WACC），而這也正是確信業者與準則制定者推動 IFRS S2 標準化的核心原因。
+        </p>
+      </div>
+    </section>
+
+    <!-- SECTION 01: PAPER 1 (KEELEY ET AL., 2026) -->
+    <section id="paper-1" class="section-block fade-section">
+      <span class="label">01｜核心文獻一（Keeley et al., 2026 · Business Strategy and the Environment）</span>
+      <h2 class="headline section-title">量化揭露提升獲利並壓低資金成本，<strong>空泛敘述無益定價</strong></h2>
+      <p class="prose">
+        傳統 ESG 研究常將多維度指標打包成單一綜合分數，掩蓋了「敘述性文字（Qualitative）」與「量化數據（Quantitative）」的差異。Keeley 等人以全球 TCFD 支持機構數最多（逾 1,400 家、占全球約三分之一）且自 2022 年起強制 Prime Market 上市公司揭露氣候資訊的日本市場為天然實驗室，檢驗不同揭露型態對企業短期獲利（ROA）、長期估值（Tobin's Q）與權益資金成本（CoE）之因果效果。
+      </p>
+
+      <div class="kpi-grid">
+        <div class="panel">
+          <span class="label">研究樣本與期間</span>
+          <div class="kpi-value num">~1,700 家</div>
+          <p class="prose-muted" style="margin: 0; font-size: 0.88rem;">東京證交所 Prime Market 非金融企業（2019–2023 年年報手工編碼）</p>
+        </div>
+        <div class="panel">
+          <span class="label">量化貨幣價值對 ROA 影響（全樣本）</span>
+          <div class="kpi-value is-positive num">+1.0031</div>
+          <p class="prose-muted" style="margin: 0; font-size: 0.88rem;">統計顯著（95% CI [0.30, 1.71]）；反觀質化財務影響呈 −0.6675</p>
+        </div>
+        <div class="panel">
+          <span class="label">重大性產業 Scope 3 實績對 CoE 影響</span>
+          <div class="kpi-value is-positive num">−0.7953</div>
+          <p class="prose-muted" style="margin: 0; font-size: 0.88rem;">顯著降低權益資金成本（SE=0.1621），市場約於揭露後第 3 年反應</p>
+        </div>
+        <div class="panel">
+          <span class="label">計量方法設計</span>
+          <div class="kpi-value" style="font-size: 1.45rem; padding: 0.25rem 0;">MP-DID + PSM</div>
+          <p class="prose-muted" style="margin: 0; font-size: 0.88rem;">Callaway &amp; Sant’Anna (2021) 多期差異中差異法與傾向分數加權</p>
+        </div>
+      </div>
+
+      <!-- Interactive Anchor #1: Chart.js MP-DID Treatment Effects -->
+      <div class="panel" style="margin-top: var(--space-lg);">
+        <div class="control-bar">
+          <div class="control-group">
+            <span class="label">分析樣本範圍（SASB 氣候財務重大性分類）</span>
+            <div class="btn-row" role="group" aria-label="切換分析樣本範圍">
+              <button type="button" class="btn is-selected" id="btn-sample-full" onclick="setP1Sample('full')">全樣本（約 1,700 家）</button>
+              <button type="button" class="btn" id="btn-sample-mat" onclick="setP1Sample('material')">SASB 財務重大性產業</button>
+            </div>
+          </div>
+          <div class="control-group">
+            <span class="label">揭露指標維度</span>
+            <div class="btn-row" role="group" aria-label="切換揭露指標維度">
+              <button type="button" class="btn is-selected" id="btn-group-fin" onclick="setP1Group('financial')">財務影響與風險揭露（Table 2）</button>
+              <button type="button" class="btn" id="btn-group-ghg" onclick="setP1Group('ghg')">溫室氣體目標與實績（Table 3）</button>
+            </div>
+          </div>
+        </div>
+
+        <h3 class="subhead" id="p1-chart-title">全樣本：財務影響與氣候風險揭露對財務績效之動態處理效果（ATT）</h3>
+        <p class="prose-muted" id="p1-chart-subtitle" style="margin-bottom: var(--space-md);">
+          比較質化敘述（財務影響）與量化估計（貨幣價值、轉型風險、實體風險）對 ROA、Tobin's Q 與權益資金成本（CoE）的影響方向。
+        </p>
+
+        <div class="chart-wrap">
+          <canvas id="chart-keeley"></canvas>
+        </div>
+
+        <div class="chart-legend-note">
+          <span class="swatch-item"><span class="swatch-box swatch-1"></span>ROA 資產報酬率（正向代表獲利提升）</span>
+          <span class="swatch-item"><span class="swatch-box swatch-2"></span>Tobin's Q 市場估值（正向代表估值提升）</span>
+          <span class="swatch-item"><span class="swatch-box swatch-3"></span>CoE 權益資金成本（負向代表融資成本下降）</span>
+        </div>
+
+        <div id="p1-insight-box" style="margin-top: var(--space-md); padding-top: var(--space-md); border-top: var(--hairline);">
+          <span class="label" style="color: var(--secondary);">實證數據解讀</span>
+          <p class="prose" id="p1-insight-text" style="margin-top: var(--space-xs); margin-bottom: 0; max-width: none;"></p>
+        </div>
+
+        <details class="method-details">
+          <summary>展開檢視：Keeley et al. (2026) 八項揭露指標定義與日本樣本揭露率（Table 1）</summary>
+          <div class="table-scroll" style="margin-top: var(--space-sm);">
+            <table>
+              <thead>
+                <tr>
+                  <th>揭露面向</th>
+                  <th>揭露型態</th>
+                  <th>具體指標說明</th>
+                  <th class="num-cell">樣本平均揭露率</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>財務影響（Financial impact）</td>
+                  <td><span class="tag-slate">質化敘述</span></td>
+                  <td>討論氣候風險與機會對企業營運或盈餘之方向性影響</td>
+                  <td class="num-cell">30%</td>
+                </tr>
+                <tr>
+                  <td>貨幣價值（Monetary value）</td>
+                  <td><span class="tag">量化數字</span></td>
+                  <td>具體揭露氣候風險或碳定價等對財務影響的貨幣估計金額</td>
+                  <td class="num-cell">3%</td>
+                </tr>
+                <tr>
+                  <td>轉型風險（Transition risk）</td>
+                  <td><span class="tag">量化數字</span></td>
+                  <td>量化低碳轉型下之法規、碳稅、技術與產品淘汰財務衝擊</td>
+                  <td class="num-cell">3%</td>
+                </tr>
+                <tr>
+                  <td>實體風險（Physical risk）</td>
+                  <td><span class="tag">量化數字</span></td>
+                  <td>量化極端氣候（颱風、洪災）與慢性氣候變遷之資產損失</td>
+                  <td class="num-cell">3%</td>
+                </tr>
+                <tr>
+                  <td>Scope 1 &amp; 2 減碳計畫（Plan）</td>
+                  <td><span class="tag-slate">質化計畫</span></td>
+                  <td>揭露直接及外購能源間接排放之未來減量目標與策略</td>
+                  <td class="num-cell">18%</td>
+                </tr>
+                <tr>
+                  <td>Scope 1 &amp; 2 減碳成果（Achievements）</td>
+                  <td><span class="tag">量化實績</span></td>
+                  <td>實際揭露過往期間達成之 Scope 1 與 Scope 2 排放量數據</td>
+                  <td class="num-cell">12%</td>
+                </tr>
+                <tr>
+                  <td>Scope 3 減碳計畫（Plan）</td>
+                  <td><span class="tag-slate">質化計畫</span></td>
+                  <td>揭露價值鏈上下游間接排放之減量目標或供應鏈承諾</td>
+                  <td class="num-cell">5%</td>
+                </tr>
+                <tr>
+                  <td>Scope 3 減碳成果（Achievement）</td>
+                  <td><span class="tag">量化實績</span></td>
+                  <td>實際測算並揭露之 Scope 3 排放量實績數據</td>
+                  <td class="num-cell">4%</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- SECTION 02: PAPER 2 (CHUA, 2022) -->
+    <section id="paper-2" class="section-block fade-section">
+      <span class="label">02｜核心文獻二（Chua, 2022 · Australian Accounting Review）</span>
+      <h2 class="headline section-title">準則演進與實施現實：<strong>學者、企業端與確信業者的三方對話</strong></h2>
+      <p class="prose">
+        當實證顯示「量化且可驗證」的揭露才具有資本市場定價效果，實務界在推行 TCFD 時究竟面臨何種阻礙？Chua（2022）整理澳洲會計準則委員會（AASB）研究中心、澳洲會計師公會（CPA Australia）與審計及確信準則委員會（AUASB）舉辦之 TCFD 實務對話系列，系統剖析 TCFD 轉軌至國際永續準則理事會（ISSB）IFRS S1 與 IFRS S2 的制度脈絡，並完整呈現學界、企業編製端與審計確信業者的關鍵分歧。
+      </p>
+
+      <!-- Timeline of TCFD -> ISSB -->
+      <div class="panel" style="margin-bottom: var(--space-lg);">
+        <span class="label">制度演進脈絡：從 TCFD 自願倡議到 IFRS S1 / S2 基準</span>
+        <div class="timeline-row">
+          <div class="timeline-step">
+            <div class="timeline-year">2018.12</div>
+            <div style="font-weight: 600; margin-bottom: var(--space-xs);">FSB 發布 TCFD 最終建議</div>
+            <p class="prose-muted" style="font-size: 0.88rem; margin: 0;">確立治理、策略、風險管理、指標與目標四大構面及 11 項建議揭露。</p>
+          </div>
+          <div class="timeline-step">
+            <div class="timeline-year">2019</div>
+            <div style="font-weight: 600; margin-bottom: var(--space-xs);">AASB / AUASB 實務指引</div>
+            <p class="prose-muted" style="font-size: 0.88rem; margin: 0;">發布 Practice Statement 2，重申現行會計準則編製財報即應考量氣候重大性。</p>
+          </div>
+          <div class="timeline-step">
+            <div class="timeline-year">2021.11</div>
+            <div style="font-weight: 600; margin-bottom: var(--space-xs);">ISSB 成立與 EER 聲明</div>
+            <p class="prose-muted" style="font-size: 0.88rem; margin: 0;">IFRS 基金會成立 ISSB；澳洲 FRC、AASB 與 AUASB 聯合聲明建置延伸外部報導架構。</p>
+          </div>
+          <div class="timeline-step is-key">
+            <div class="timeline-year">2022.03 – 07</div>
+            <div style="font-weight: 600; margin-bottom: var(--space-xs);">IFRS S1/S2 草案發布</div>
+            <p class="prose-muted" style="font-size: 0.88rem; margin: 0;">以 TCFD 為基礎發布意見徵詢草案；AASB 與 ASIC 支持企業於過渡期間先行依循 TCFD。</p>
+          </div>
+        </div>
+
+        <details class="method-details">
+          <summary>補充概念（附錄 C）：ISSB「巢狀重大性」與歐洲「雙重重大性」之差異</summary>
+          <p class="prose-muted" style="margin-top: var(--space-sm); margin-bottom: 0;">
+            ISSB（IFRS S1/S2）聚焦於會影響<strong>企業價值（Enterprise Value）</strong>之永續與氣候資訊，服務對象為現有及潛在投資人、放款人與債權人（一般目的財務報導使用者），扮演廣泛多方利害關係人報導（如 GRI）與傳統財務報表之間的橋樑（即附錄 C 圖 C1 所示之巢狀重大性 Nested Materiality）；相較之下，歐洲財務報導諮詢小組（EFRAG）之 ESRS 則採<strong>雙重重大性（Double Materiality）</strong>，強制企業同時揭露氣候對企業的影響以及企業活動對人與環境的外部衝擊。
+          </p>
+        </details>
+      </div>
+
+      <!-- Interactive Anchor #2: Three Perspectives (Explicit Midterm Instructor Requirement) -->
+      <div>
+        <div class="control-bar" style="margin-bottom: var(--space-md);">
+          <div class="control-group">
+            <span class="label">期中提醒重點聚焦｜點擊篩選或並列比較文章中三種不同利害關係人觀點</span>
+            <div class="btn-row" role="group" aria-label="篩選三方觀點">
+              <button type="button" class="btn is-selected" id="btn-persp-all" onclick="setPerspective('all')">三方並列對照</button>
+              <button type="button" class="btn" id="btn-persp-academic" onclick="setPerspective('academic')">學者觀點（Chua / Soderstrom）</button>
+              <button type="button" class="btn" id="btn-persp-preparer" onclick="setPerspective('preparer')">企業編製端（Ramana James）</button>
+              <button type="button" class="btn" id="btn-persp-assurer" onclick="setPerspective('assurer')">確信業者端（Adrian King）</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="perspectives-grid">
+          <article class="panel perspective-card" data-role="academic">
+            <span class="tag-slate">視角 01｜學術界代表</span>
+            <h3 class="subhead" style="margin-top: var(--space-sm);">學者觀點：可比性缺失與縱貫追蹤需求</h3>
+            <p class="label" style="margin-bottom: var(--space-sm);">Prof. Wai-Fong Chua &amp; Prof. Naomi Soderstrom</p>
+            <ul class="bullet-list">
+              <li><strong>高度彈性導致可比性不足：</strong>TCFD 允許企業依自身情境與策略量身訂做揭露內容，但各公司採用的策略優先順序、風險指標與<strong>情境分析假設（Scenario assumptions）</strong>各異，使投資人難以進行跨公司橫向比較。</li>
+              <li><strong>揭露是一段演進旅程（Journey）：</strong>Soderstrom 教授指出，初期觀察到的氣候揭露模式正快速演變，學者需進行長期縱貫研究（Longitudinal research），方能評估資訊品質是否實質提升。</li>
+            </ul>
+          </article>
+
+          <article class="panel perspective-card" data-role="preparer">
+            <span class="tag">視角 02｜企業編製者代表</span>
+            <h3 class="subhead" style="margin-top: var(--space-sm);">企業端觀點：從定性敘述走向定量分析</h3>
+            <p class="label" style="margin-bottom: var(--space-sm);">Mr Ramana James（實務編製經驗分享）</p>
+            <ul class="bullet-list">
+              <li><strong>初期揭露極簡且偏重質化：</strong>導入 TCFD 初期，企業報告多停留於高層次、概略性的文字敘述，僅描述「可能存在哪些風險」，缺乏具體財務連動。</li>
+              <li><strong>情境分析成熟與量化深化：</strong>隨內部經驗與制度成熟，企業逐步在報告中納入更多<strong>量化資訊（Quantitative information）</strong>，能更精準評估氣候轉型與實體風險帶來的財務挑戰與新商機。</li>
+            </ul>
+          </article>
+
+          <article class="panel perspective-card" data-role="assurer">
+            <span class="tag-slate">視角 03｜審計與確信端代表</span>
+            <h3 class="subhead" style="margin-top: var(--space-sm);">確信業者觀點：確信水準落差與標準化挑戰</h3>
+            <p class="label" style="margin-bottom: var(--space-sm);">Mr Adrian King（氣候策略與確信實務專家）</p>
+            <ul class="bullet-list">
+              <li><strong>同一份年報的雙重確信落差：</strong>傳統年度財務報表具備<strong>合理確信（Reasonable assurance）</strong>，但 TCFD 與永續報告多僅取得<strong>有限確信（Limited assurance）</strong>，造成年報資訊可信度結構不一致。</li>
+              <li><strong>確信標的界定困難：</strong>TCFD 橫跨 4 大構面 11 項建議揭露，包含碳足跡與前瞻性情境假設，確信機構面臨「何者應被確信」與「如何取得可靠證據」的實務瓶頸；TCFD 是極佳起點，但仍須標準化方能成為可審計準則。</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 03: SYNTHESIS & 3 SUPPLEMENTARY PAPERS -->
+    <section id="synthesis" class="section-block fade-section">
+      <span class="label">03｜文獻整合比較與相關研究補充</span>
+      <h2 class="headline section-title">兩篇核心文獻互為表裡，<strong>三篇補充研究補齊融資、缺口與 NLP 實證</strong></h2>
+      <p class="prose">
+        將 Keeley 等人（2026）與 Chua（2022）並置對讀，可發現實務端確信與可比性的困境，恰好解釋了資本市場為何對純質化揭露抱持保留態度；而納入 Rehman 等人（2023）、Tumewang（2025）與 PLOS ONE（2023）三篇文獻後，更將探討視野擴展至跨國金融市場制度、十年文獻全貌與機器學習漂綠檢驗。
+      </p>
+
+      <!-- Core Comparison Table -->
+      <div class="panel" style="margin-bottom: var(--space-lg);">
+        <h3 class="subhead">兩篇核心文獻關聯性與差異比較</h3>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>比較構面</th>
+                <th>核心文獻一｜Keeley et al. (2026)</th>
+                <th>核心文獻二｜Chua (2022)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>研究性質與方法</strong></td>
+                <td>大樣本計量實證研究（日本 TSE Prime Market 約 1,700 家企業，2019–2023 年；MP-DID 與 PSM）。</td>
+                <td>準則機構對話與政策評析（澳洲 AASB / AUASB / CPA Australia 論壇與官方聲明附錄）。</td>
+              </tr>
+              <tr>
+                <td><strong>分析核心焦點</strong></td>
+                <td>區分「質化敘述」與「量化指標」8 個揭露項目，衡量其對 ROA、Tobin's Q 與 CoE 的動態影響。</td>
+                <td>剖析 TCFD 落地困難與過渡至 ISSB IFRS S1/S2 時，學者、企業編製端、確信業者三方痛點。</td>
+              </tr>
+              <tr>
+                <td><strong>對「資訊品質」之詮釋</strong></td>
+                <td>可驗證的量化數字與實際減碳成果（Scope 3 實績）才是市場認可的高品質資訊；質化敘述易被視為漂綠。</td>
+                <td>高彈性導致跨企業缺乏可比性，且有限確信與財報合理確信之間存在可信度落差。</td>
+              </tr>
+              <tr>
+                <td><strong>互補連結關係</strong></td>
+                <td>以「市場需要約 3 年驗證並獎勵量化揭露」的實證現象，印證確信機制與數據精確度之財務價值。</td>
+                <td>從「編製端逐步定量化」與「確信端標準化需求」出發，說明為何早期自願揭露難獲市場即時定價。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 3 Supplementary Papers -->
+      <div class="card-grid" style="margin-bottom: var(--space-lg);">
+        <article class="panel">
+          <span class="tag">補充文獻一｜跨國融資機制</span>
+          <h3 class="subhead" style="margin-top: var(--space-sm);">Rehman, Gonenc, &amp; Hermes (2023)</h3>
+          <p class="label" style="margin-bottom: var(--space-xs);">35 國・24,253 筆觀察值（2008–2019）｜2SLS &amp; 聯立方程式</p>
+          <p class="prose-muted" style="margin-bottom: var(--space-sm);">
+            探討「淨外部融資需求（NEF）」、自願碳揭露與加權平均資金成本（WACC）間的關係，並檢視國家金融市場品質（FD、SME、CME）的調節效果。
+          </p>
+          <ul class="bullet-list" style="font-size: 0.92rem;">
+            <li><strong>融資動機驅動揭露：</strong>前期 NEF 越高的企業（平均 NEF 為 1.9%），越傾向於當期揭露 Scope 1 &amp; 2 碳排放（全樣本揭露率 51%）。</li>
+            <li><strong>市場品質之制度調節：</strong>在金融市場品質較低的國家，制度空隙大，企業只要揭露碳排放即可建立聲譽、降低資訊不對稱與 WACC；在高品質市場，則需「高融資需求＋碳揭露」共同作用方顯著壓低 WACC。</li>
+          </ul>
+        </article>
+
+        <article class="panel">
+          <span class="tag-slate">補充文獻二｜系統性文獻回顧</span>
+          <h3 class="subhead" style="margin-top: var(--space-sm);">Tumewang (2025)</h3>
+          <p class="label" style="margin-bottom: var(--space-xs);">PRISMA 回顧｜101 本期刊・230 篇論文（2016–2025.01）</p>
+          <p class="prose-muted" style="margin-bottom: var(--space-sm);">
+            全面盤點 TCFD 發表近十年來的理論應用、研究設計與未來缺口，並點出 2023 年 11 月 FSB 正式將監管職責移交 IFRS 納入 IFRS S2 的轉折點。
+          </p>
+          <ul class="bullet-list" style="font-size: 0.92rem;">
+            <li><strong>四大研究缺口：</strong>既有文獻多屬描述性且缺乏理論深度、集中少數已開發國家、策略（Strategy）構面揭露度最低（相較風險管理與指標）。</li>
+            <li><strong>未來實證重點：</strong>缺乏對會計基礎績效（ROA/ROE）、高階薪酬連結減碳目標、外部確信、盈餘管理與稅務規劃的深入檢驗。</li>
+          </ul>
+        </article>
+
+        <article class="panel">
+          <span class="tag">補充文獻三｜NLP 漂綠檢測</span>
+          <h3 class="subhead" style="margin-top: var(--space-sm);">PLOS ONE (2023)</h3>
+          <p class="label" style="margin-bottom: var(--space-xs);">ClimateBERT 文本探勘｜188 家 TCFD 支持銀行（2017–2021）</p>
+          <p class="prose-muted" style="margin-bottom: var(--space-sm);">
+            運用 PDF 版面解析與自然語言處理（BERT / ClimateBERT），突破僅分析四大構面之限制，深入檢驗銀行業在 11 項細部建議指標的揭露品質。
+          </p>
+          <ul class="bullet-list" style="font-size: 0.92rem;">
+            <li><strong>挑櫻桃式揭露明顯：</strong>儘管支持 TCFD 後整體揭露量上升，但多集中於碳足跡計算（MT.1.1）與一般治理（GO.1）。</li>
+            <li><strong>實質核心指標缺席：</strong>對化石燃料融資曝險、氣候情境模型（ST.1.5）及高階薪酬與氣候指標連動（MT.1.2）之揭露機率極低，凸顯 TCFD 規範語意模糊與重疊缺陷。</li>
+          </ul>
+        </article>
+      </div>
+
+      <!-- Interactive Anchor #3: PLOS ONE Bank Disclosure Gap Chart -->
+      <div class="panel">
+        <div class="control-bar">
+          <div class="control-group">
+            <span class="label">補充文獻三（PLOS ONE, 2023 Table 9）｜切換檢視銀行業支持 TCFD 年資分組之揭露差異（百分點）</span>
+            <div class="btn-row" role="group" aria-label="切換銀行業 TCFD 支持年份樣本">
+              <button type="button" class="btn is-selected" id="btn-bank-full" onclick="setBankGroup('full')">全樣本銀行（n = 188）</button>
+              <button type="button" class="btn" id="btn-bank-2017" onclick="setBankGroup('y2017')">早期支持者 2017（n = 38）</button>
+              <button type="button" class="btn" id="btn-bank-2021" onclick="setBankGroup('y2021')">近期支持者 2021（n = 53）</button>
+            </div>
+          </div>
+        </div>
+
+        <h3 class="subhead" id="bank-chart-title">188 家銀行 TCFD 細項揭露增長幅度對比：形式指標領先，核心情境與薪酬嚴重落後</h3>
+        <p class="prose-muted" style="margin-bottom: var(--space-md);">
+          縱軸為 PLOS ONE (2023) Table 9 氣候揭露平均差異百分點（Percentage points）。可見「碳足跡 (MT.1.1)」與「減排目標 (MT.1.3)」增幅顯著，但「氣候情境模型 (ST.1.5)」、「薪酬連動 (MT.1.2)」及「風險整合程序 (RM.1.2)」幾近停滯。
+        </p>
+
+        <div class="chart-wrap">
+          <canvas id="chart-bank"></canvas>
+        </div>
+
+        <div class="chart-legend-note">
+          <span class="swatch-item"><span class="swatch-box swatch-1"></span>高揭露增幅指標（治理、策略總項、碳足跡與減排目標）</span>
+          <span class="swatch-item"><span class="swatch-box swatch-3"></span>實質落後關鍵指標（ST.1.5 情境模型、MT.1.2 高階薪酬連動、RM.1.2 風險整合）</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 04: NOTEBOOKLM WORKFLOW, 5 CONVERSATIONS, MIND MAP & REFLECTIONS -->
+    <section id="notebooklm" class="section-block fade-section">
+      <span class="label">04｜AI 協作分析歷程與課程總結</span>
+      <h2 class="headline section-title">NotebookLM <strong>五輪跨文獻對話</strong>、知識心智圖與未來研究方向</h2>
+      <p class="prose">
+        依課程規範，本組將兩篇核心文獻與三篇相關文獻匯入 NotebookLM 建立專屬知識庫，透過五輪結構化提問進行跨文獻對讀與驗證，再將收斂脈絡繪製為系統心智圖，並提出結合 ERP 財務會計專業的學習心得與未來實證方向。
+      </p>
+
+      <!-- Interactive Anchor #4: 5-Round NotebookLM Conversation Explorer -->
+      <div class="panel" style="margin-bottom: var(--space-lg);">
+        <h3 class="subhead">NotebookLM 代表性五輪對話紀錄精華</h3>
+        <p class="prose-muted" style="margin-bottom: var(--space-md);">點選左側各輪次，檢視本組向 NotebookLM 提出之探究問題與跨文獻綜合解答。</p>
+
+        <div class="dialogue-layout">
+          <div class="round-list" role="tablist" aria-label="NotebookLM 五輪對話選擇">
+            <button type="button" class="round-btn is-selected" id="round-btn-0" onclick="selectRound(0)">
+              <span class="round-btn-num">第 01 輪對話</span>
+              <span>質化與量化揭露的市場定價差異</span>
+            </button>
+            <button type="button" class="round-btn" id="round-btn-1" onclick="selectRound(1)">
+              <span class="round-btn-num">第 02 輪對話</span>
+              <span>確信落差與市場三年驗證滯後</span>
+            </button>
+            <button type="button" class="round-btn" id="round-btn-2" onclick="selectRound(2)">
+              <span class="round-btn-num">第 03 輪對話</span>
+              <span>外部融資需求與金融市場品質</span>
+            </button>
+            <button type="button" class="round-btn" id="round-btn-3" onclick="selectRound(3)">
+              <span class="round-btn-num">第 04 輪對話</span>
+              <span>銀行業挑櫻桃揭露與漂綠檢驗</span>
+            </button>
+            <button type="button" class="round-btn" id="round-btn-4" onclick="selectRound(4)">
+              <span class="round-btn-num">第 05 輪對話</span>
+              <span>IFRS S2 轉軌與 ERP 會計研究延伸</span>
+            </button>
+          </div>
+
+          <div class="dialogue-stage" id="dialogue-stage">
+            <div class="dialogue-qa-label" id="dlg-tag">第 01 輪｜聚焦文獻：Keeley et al. (2026) × Chua (2022)</div>
+            <h4 class="subhead" id="dlg-question" style="margin-bottom: var(--space-sm);"></h4>
+            <hr class="dialogue-divider">
+            <div class="dialogue-qa-label">NotebookLM 跨文獻分析歸納</div>
+            <p class="prose" id="dlg-answer" style="max-width: none;"></p>
+            <div class="dialogue-qa-label" style="margin-top: var(--space-md);">對期末報告架構之推進</div>
+            <p class="prose-muted" id="dlg-takeaway" style="margin-bottom: 0; max-width: none;"></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Structured SVG Mind Map -->
+      <div class="panel" style="margin-bottom: var(--space-lg);">
+        <span class="label">跨文獻整合心智圖（Knowledge Architecture）</span>
+        <h3 class="subhead" style="margin-top: var(--space-xs); margin-bottom: var(--space-md);">TCFD 資訊品質與企業財務績效關聯圖譜</h3>
+        <div class="mindmap-box">
+          <svg class="mindmap-svg" viewBox="0 0 920 410" role="img" aria-label="TCFD 對企業財務績效與資訊品質影響心智圖">
+            <!-- Connectors Left -->
+            <path class="mm-line" d="M 355 205 C 310 205, 290 95, 250 95"/>
+            <path class="mm-line" d="M 355 205 C 310 205, 290 315, 250 315"/>
+            <!-- Connectors Right -->
+            <path class="mm-line" d="M 565 205 C 610 205, 630 95, 670 95"/>
+            <path class="mm-line" d="M 565 205 C 610 205, 630 315, 670 315"/>
+
+            <!-- Leaf connectors Top Left -->
+            <path class="mm-line" d="M 105 95 L 85 48"/>
+            <path class="mm-line" d="M 105 95 L 85 142"/>
+            <!-- Leaf connectors Bottom Left -->
+            <path class="mm-line" d="M 105 315 L 85 268"/>
+            <path class="mm-line" d="M 105 315 L 85 362"/>
+            <!-- Leaf connectors Top Right -->
+            <path class="mm-line" d="M 815 95 L 835 48"/>
+            <path class="mm-line" d="M 815 95 L 835 142"/>
+            <!-- Leaf connectors Bottom Right -->
+            <path class="mm-line" d="M 815 315 L 835 268"/>
+            <path class="mm-line" d="M 815 315 L 835 362"/>
+
+            <!-- Center Node -->
+            <rect class="mm-node-root" x="355" y="170" width="210" height="70" rx="8"/>
+            <text class="mm-text-root" x="460" y="199" text-anchor="middle">TCFD 揭露與財務績效</text>
+            <text class="mm-text-root" x="460" y="221" text-anchor="middle" style="font-weight: 400; font-size: 12px;">資訊品質・市場定價・準則轉軌</text>
+
+            <!-- Branch 1: Top Left (Keeley 2026) -->
+            <rect class="mm-node-branch" x="105" y="65" width="175" height="60" rx="6"/>
+            <text class="mm-text-branch" x="192" y="90" text-anchor="middle">揭露型態與定價</text>
+            <text class="mm-text-leaf" x="192" y="110" text-anchor="middle">Keeley et al. (2026)</text>
+
+            <rect class="mm-node-leaf" x="12" y="22" width="160" height="42" rx="4"/>
+            <text class="mm-text-leaf" x="92" y="40" text-anchor="middle">量化揭露（貨幣/轉型風險）</text>
+            <text class="mm-text-leaf" x="92" y="55" text-anchor="middle">顯著提升 ROA (+1.00 / +0.92)</text>
+
+            <rect class="mm-node-leaf" x="12" y="122" width="160" height="42" rx="4"/>
+            <text class="mm-text-leaf" x="92" y="140" text-anchor="middle">SASB 重大產業 Scope 3 實績</text>
+            <text class="mm-text-leaf" x="92" y="155" text-anchor="middle">降低 CoE (-0.80) 並現 3 年滯後</text>
+
+            <!-- Branch 2: Bottom Left (Chua 2022) -->
+            <rect class="mm-node-branch" x="105" y="285" width="175" height="60" rx="6"/>
+            <text class="mm-text-branch" x="192" y="310" text-anchor="middle">三方觀點與 IFRS S2</text>
+            <text class="mm-text-leaf" x="192" y="330" text-anchor="middle">Chua (2022)</text>
+
+            <rect class="mm-node-leaf" x="12" y="242" width="160" height="42" rx="4"/>
+            <text class="mm-text-leaf" x="92" y="260" text-anchor="middle">學者與編製者視角</text>
+            <text class="mm-text-leaf" x="92" y="275" text-anchor="middle">可比性缺口・定性轉向定量</text>
+
+            <rect class="mm-node-leaf" x="12" y="342" width="160" height="42" rx="4"/>
+            <text class="mm-text-leaf" x="92" y="360" text-anchor="middle">確信業者與準則演進</text>
+            <text class="mm-text-leaf" x="92" y="375" text-anchor="middle">有限 vs. 合理確信落差・巢狀重大性</text>
+
+            <!-- Branch 3: Top Right (Rehman 2023) -->
+            <rect class="mm-node-branch" x="640" y="65" width="175" height="60" rx="6"/>
+            <text class="mm-text-branch" x="727" y="90" text-anchor="middle">融資動機與市場品質</text>
+            <text class="mm-text-leaf" x="727" y="110" text-anchor="middle">Rehman et al. (2023)</text>
+
+            <rect class="mm-node-leaf" x="748" y="22" width="160" height="42" rx="4"/>
+            <text class="mm-text-leaf" x="828" y="40" text-anchor="middle">淨外部融資需求（NEF）</text>
+            <text class="mm-text-leaf" x="828" y="55" text-anchor="middle">融資依賴越高越傾向揭露碳排</text>
+
+            <rect class="mm-node-leaf" x="748" y="122" width="160" height="42" rx="4"/>
+            <text class="mm-text-leaf" x="828" y="140" text-anchor="middle">金融市場品質調節</text>
+            <text class="mm-text-leaf" x="828" y="155" text-anchor="middle">弱市場靠揭露降 WACC・強市場需併用</text>
+
+            <!-- Branch 4: Bottom Right (Tumewang 2025 & PLOS 2023) -->
+            <rect class="mm-node-branch" x="640" y="285" width="175" height="60" rx="6"/>
+            <text class="mm-text-branch" x="727" y="310" text-anchor="middle">研究缺口與漂綠檢驗</text>
+            <text class="mm-text-leaf" x="727" y="330" text-anchor="middle">Tumewang (2025) / PLOS (2023)</text>
+
+            <rect class="mm-node-leaf" x="748" y="242" width="160" height="42" rx="4"/>
+            <text class="mm-text-leaf" x="828" y="260" text-anchor="middle">230 篇 SLR 盤點</text>
+            <text class="mm-text-leaf" x="828" y="275" text-anchor="middle">敘述多實證少・缺 ROE/稅務/確信</text>
+
+            <rect class="mm-node-leaf" x="748" y="342" width="160" height="42" rx="4"/>
+            <text class="mm-text-leaf" x="828" y="360" text-anchor="middle">ClimateBERT 銀行檢測</text>
+            <text class="mm-text-leaf" x="828" y="375" text-anchor="middle">策略情境與薪酬連動揭露嚴重落後</text>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Learnings, AI Usage Note & Future Research -->
+      <div class="asymmetric-grid">
+        <article class="panel">
+          <span class="label">組員學習心得與 AI 工具使用說明</span>
+          <h3 class="subhead" style="margin-top: var(--space-xs);">從 ERP 財會視角重新理解永續資訊品質</h3>
+          <p class="prose-muted">
+            透過本學期 ERP 財務會計模組課程之研討，我們深刻體會氣候資訊已不再只是企業社會責任報告書的附屬章節，而是與資產減損、負債估計及資本成本緊密相連的財務核心議題。特別是當制度從 TCFD 自願建議走向 IFRS S2 時，企業若缺乏 ERP 端對於能源消耗、碳定價與供應鏈 Scope 3 活動數據的系統化追蹤，將難以提供投資人真正採信的「量化實績」。
+          </p>
+          <p class="prose-muted" style="margin-bottom: 0;">
+            <strong>AI 工具使用說明：</strong>本組運用 NotebookLM 建立五篇原文獻資料源，以「定義核對—實證數據交叉驗證—三方視角萃取—缺口彙整」之五輪提問流程輔助研讀與簡報結構化；所有實證係數、樣本數與推論皆經組員逐一回到原文 Table 與內文複核無誤，並進一步產製本網頁式報告供課堂展示。
+          </p>
+        </article>
+
+        <article class="panel">
+          <span class="label">延伸研究新方向（Future Research）</span>
+          <h3 class="subhead" style="margin-top: var(--space-xs);">結合理論缺口與台灣資本市場脈絡</h3>
+          <ul class="bullet-list" style="margin-top: var(--space-xs); font-size: 0.94rem;">
+            <li><strong>IFRS S2 導入與市場定價滯後檢驗：</strong>參考 Keeley 等人（2026）MP-DID 方法，追蹤台灣上市櫃企業依金管會時程強制揭露 IFRS S2 量化指標後，第 1 至第 3 年之 CoE 與股價估值動態變化。</li>
+            <li><strong>確信等級落差對財報品質的影響：</strong>呼應 Chua（2022）確信業者觀點與 Tumewang（2025）缺口，檢驗取得「合理確信」相較於「有限確信」的永續資訊，是否更能抑制盈餘管理並降低債務融資成本。</li>
+            <li><strong>ERP 碳會計模組與 Scope 3 資料治理：</strong>探討企業導入 ERP 碳排追蹤與內部控制機制後，如何縮減策略情境（ST.1.5）與實際減碳成果之間的揭露落差，消除挑櫻桃式漂綠空間。</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- FOOTER / REFERENCES -->
+    <footer class="report-footer">
+      <div class="label" style="margin-bottom: var(--space-xs);">參考文獻與資料來源（Sources）</div>
+      <ol class="ref-list">
+        <li><strong>核心文獻一：</strong>Keeley, A. R., et al. (2026). Does Disclosure Type Matter? Climate-Related Financial Disclosures and Corporate [Performance]. <em>Business Strategy and the Environment</em>.</li>
+        <li><strong>核心文獻二：</strong>Chua, W.-F. (2022). Task Force on Climate-related Financial Disclosures (TCFD) Implementation: An [AASB Dialogue Series]. <em>Australian Accounting Review</em>.</li>
+        <li><strong>補充文獻一：</strong>Rehman, A., Gonenc, H., &amp; Hermes, N. (2023). Carbon disclosure policy, external financing needs and the cost of capital: Does financial market quality matter? <em>Business Strategy and the Environment</em>, 32, 5854–5872. DOI: 10.1002/bse.3452.</li>
+        <li><strong>補充文獻二：</strong>Tumewang, Y. K. (2025). Task Force on Climate-Related Financial Disclosures: A Systematic Literature Review and [Future Research Agenda]. <em>Business Strategy and the Environment</em>. DOI: 10.1002/bse.70112.</li>
+        <li><strong>補充文獻三：</strong>Evaluating TCFD reporting—A new application (2023). <em>PLOS ONE</em>. DOI: 10.1371/journal.pone.0288052.</li>
+        <li><strong>課程規範依據：</strong>國立中央大學 115 學年度第 1 學期 ERP 財務會計模組課程《期刊提報預報格式》與《ERP 期末報告指引》。</li>
+      </ol>
+    </footer>
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    // Read Haven CSS design tokens dynamically (zero inline hex codes in JS)
+    function getToken(name) {
+      return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    }
+
+    var COLORS = {
+      data1: getToken('--data-1'),
+      data2: getToken('--data-2'),
+      data3: getToken('--data-3'),
+      context: getToken('--data-context'),
+      text: getToken('--on-surface'),
+      muted: getToken('--on-surface-variant'),
+      grid: getToken('--outline-variant'),
+      fontLabel: getToken('--font-label')
+    };
+
+    // --- Section 01: Keeley et al. (2026) Interactive Chart ---
+    var p1State = { sample: 'full', group: 'financial' };
+    var chartKeeley = null;
+
+    var p1Data = {
+      full: {
+        financial: {
+          title: `全樣本：財務影響與氣候風險揭露對財務績效之動態處理效果（ATT）`,
+          subtitle: `資料來源：Keeley et al. (2026) Table 2（全樣本約 1,700 家日本 Prime Market 企業）。`,
+          labels: [
+            `財務影響（質化敘述）`,
+            `貨幣價值（量化數字）`,
+            `轉型風險（量化數字）`,
+            `實體風險（量化數字）`
+          ],
+          roa: [-0.6675, 1.0031, 0.9230, -0.7889],
+          tobinQ: [-0.0046, -0.0617, -0.0566, -0.0484],
+          coe: [0.0707, 0.0877, 0.0239, 0.3611],
+          insight: `在全樣本中，僅提供「質化財務影響敘述」對 ROA 呈現顯著負向關聯（−0.6675*）；反觀提供具體「貨幣價值」（+1.0031*）與「轉型風險量化估計」（+0.9230*）則顯著提升企業短期資產報酬率，顯示資本市場看重具體數字而非空泛宣示。`
+        },
+        ghg: {
+          title: `全樣本：溫室氣體減排目標（Plan）與實際成果（Achievement）之動態處理效果`,
+          subtitle: `資料來源：Keeley et al. (2026) Table 3（全樣本，檢驗 Scope 1&2 與 Scope 3 計畫與實績之差異）。`,
+          labels: [
+            `Scope 1&2 減排實績（量化）`,
+            `Scope 1&2 減排計畫（質化）`,
+            `Scope 3 減排實績（量化）`,
+            `Scope 3 減排計畫（質化）`
+          ],
+          roa: [-0.2839, -0.1998, -0.3322, 0.4111],
+          tobinQ: [-0.1025, 0.0427, 0.0275, 0.0156],
+          coe: [-0.3039, -0.0788, 0.0051, 0.1512],
+          insight: `若不區分產業氣候重大性，全樣本下溫室氣體排放揭露的平均效果多未達統計顯著水準（均包含 0 於信賴區間內），顯示單一的碳揭露在不同產業之間存在高度異質性，必須納入 SASB 產業重大性脈絡方能顯現定價效果。`
+        }
+      },
+      material: {
+        financial: {
+          title: `SASB 財務重大性產業：財務影響與氣候風險揭露對財務績效之動態處理效果`,
+          subtitle: `資料來源：Keeley et al. (2026) Table 2（Financially Material Industry 子樣本）。`,
+          labels: [
+            `財務影響（質化敘述）`,
+            `貨幣價值（量化數字）`,
+            `轉型風險（量化數字）`,
+            `實體風險（量化數字）`
+          ],
+          roa: [-0.2183, -1.3555, -1.4057, -1.8836],
+          tobinQ: [-0.0448, -0.1375, -0.1510, -0.1241],
+          coe: [0.1393, 0.7334, 0.4192, 0.7747],
+          insight: `在高氣候風險產業中，量化揭露轉型風險（ROA −1.4057*）與實體風險（ROA −1.8836*）短期呈現負向獲利壓力，且貨幣價值與實體風險初期伴隨較高的風險定價（CoE +0.7334*、+0.7747*），反映揭露具體曝險後短期內的高風險辨識成本與市場謹慎評估期。`
+        },
+        ghg: {
+          title: `SASB 財務重大性產業：Scope 3 實績揭露顯著壓低權益資金成本（CoE）`,
+          subtitle: `資料來源：Keeley et al. (2026) Table 3（Financially Material Industry 子樣本）。`,
+          labels: [
+            `Scope 1&2 減排實績（量化）`,
+            `Scope 1&2 減排計畫（質化）`,
+            `Scope 3 減排實績（量化）`,
+            `Scope 3 減排計畫（質化）`
+          ],
+          roa: [0.3049, -0.3105, -1.1182, 1.4485],
+          tobinQ: [0.0429, 0.0432, 0.0350, 0.0236],
+          coe: [-0.3373, 0.1158, -0.7953, 0.2286],
+          insight: `關鍵發現：在氣候重大性產業中，揭露「Scope 3 實際排放成果（Achievement）」雖在短期內伴隨減碳投入成本而使 ROA 下滑（−1.1182*），卻能顯著降低權益資金成本（CoE −0.7953*），並隨揭露時間推移（約第 3 年）推升市場估值 Tobin's Q 與降低 WACC；僅宣布「減排計畫（Plan）」則毫無顯著財務效果。`
+        }
+      }
+    };
+
+    function renderKeeleyChart() {
+      var canvas = document.getElementById('chart-keeley');
+      if (!canvas || typeof Chart === 'undefined') return;
+      var ds = p1Data[p1State.sample][p1State.group];
+
+      var titleEl = document.getElementById('p1-chart-title');
+      var subEl = document.getElementById('p1-chart-subtitle');
+      var insightEl = document.getElementById('p1-insight-text');
+      if (titleEl) titleEl.textContent = ds.title;
+      if (subEl) subEl.textContent = ds.subtitle;
+      if (insightEl) insightEl.textContent = ds.insight;
+
+      if (chartKeeley) {
+        chartKeeley.destroy();
+      }
+
+      chartKeeley = new Chart(canvas.getContext('2d'), {
+        type: 'bar',
+        data: {
+          labels: ds.labels,
+          datasets: [
+            {
+              label: `ROA 資產報酬率`,
+              data: ds.roa,
+              backgroundColor: COLORS.data1,
+              borderWidth: 0,
+              borderRadius: 2
+            },
+            {
+              label: `Tobin's Q 市場估值`,
+              data: ds.tobinQ,
+              backgroundColor: COLORS.data2,
+              borderWidth: 0,
+              borderRadius: 2
+            },
+            {
+              label: `CoE 權益資金成本`,
+              data: ds.coe,
+              backgroundColor: COLORS.data3,
+              borderWidth: 0,
+              borderRadius: 2
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          indexAxis: 'y',
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                label: function(ctx) {
+                  var val = ctx.parsed.x;
+                  var sign = val > 0 ? `+` : ``;
+                  return `${ctx.dataset.label}: ${sign}${val.toFixed(4)}`;
+                }
+              }
+            }
+          },
+          scales: {
+            x: {
+              grid: { color: COLORS.grid },
+              ticks: {
+                color: COLORS.muted,
+                font: { family: COLORS.fontLabel, size: 12 }
+              },
+              title: {
+                display: true,
+                text: `動態平均處理效果估計值（ATT Estimate）`,
+                color: COLORS.muted,
+                font: { family: COLORS.fontLabel, size: 12 }
+              }
+            },
+            y: {
+              grid: { display: false },
+              ticks: {
+                color: COLORS.text,
+                font: { family: COLORS.fontLabel, size: 12 }
+              }
+            }
+          }
+        }
+      });
+    }
+
+    function setP1Sample(sample) {
+      p1State.sample = sample;
+      var btnFull = document.getElementById('btn-sample-full');
+      var btnMat = document.getElementById('btn-sample-mat');
+      if (btnFull) btnFull.classList.toggle('is-selected', sample === 'full');
+      if (btnMat) btnMat.classList.toggle('is-selected', sample === 'material');
+      renderKeeleyChart();
+    }
+
+    function setP1Group(group) {
+      p1State.group = group;
+      var btnFin = document.getElementById('btn-group-fin');
+      var btnGhg = document.getElementById('btn-group-ghg');
+      if (btnFin) btnFin.classList.toggle('is-selected', group === 'financial');
+      if (btnGhg) btnGhg.classList.toggle('is-selected', group === 'ghg');
+      renderKeeleyChart();
+    }
+
+    // --- Section 02: Three Perspectives Switcher ---
+    function setPerspective(role) {
+      var roles = ['all', 'academic', 'preparer', 'assurer'];
+      roles.forEach(function(r) {
+        var btn = document.getElementById('btn-persp-' + r);
+        if (btn) btn.classList.toggle('is-selected', r === role);
+      });
+
+      var cards = document.querySelectorAll('.perspective-card');
+      cards.forEach(function(card) {
+        var cardRole = card.getAttribute('data-role');
+        if (role === 'all') {
+          card.classList.remove('is-hidden', 'is-focused');
+        } else if (cardRole === role) {
+          card.classList.remove('is-hidden');
+          card.classList.add('is-focused');
+        } else {
+          card.classList.add('is-hidden');
+          card.classList.remove('is-focused');
+        }
+      });
+    }
+
+    // --- Section 03: PLOS ONE (2023) Bank Disclosure Gap Chart ---
+    var chartBank = null;
+    var bankData = {
+      full: {
+        title: `全樣本 188 家銀行 TCFD 細項揭露平均差異（百分點）：形式指標高、核心指標低`,
+        values: [3.59, 4.80, 0.50, 3.39, 0.33, 4.06, 0.63, 3.74]
+      },
+      y2017: {
+        title: `2017 年早期支持 TCFD 銀行（n = 38）揭露增長更為明顯，但結構落差依然存在`,
+        values: [5.69, 7.70, 1.19, 5.76, 1.12, 6.43, 1.06, 5.34]
+      },
+      y2021: {
+        title: `2021 年近期加入支持 TCFD 銀行（n = 53）各項目揭露增幅仍處初期累積階段`,
+        values: [3.24, 4.23, 0.71, 3.09, 1.29, 3.75, 0.86, 3.38]
+      }
+    };
+
+    var bankLabels = [
+      `GO.1 治理架構總項`,
+      `ST.1 策略架構總項`,
+      `ST.1.5 氣候情境模型應用 [缺口]`,
+      `RM.1 風險管理總項`,
+      `RM.1.2 風險整合至整體管理 [缺口]`,
+      `MT.1.1 碳足跡計算揭露`,
+      `MT.1.2 氣候指標連結高階薪酬 [缺口]`,
+      `MT.1.3 減碳目標設定揭露`
+    ];
+
+    function renderBankChart(groupKey) {
+      var canvas = document.getElementById('chart-bank');
+      if (!canvas || typeof Chart === 'undefined') return;
+      var ds = bankData[groupKey];
+      var titleEl = document.getElementById('bank-chart-title');
+      if (titleEl) titleEl.textContent = ds.title;
+
+      var barColors = ds.values.map(function(_, idx) {
+        return (idx === 2 || idx === 4 || idx === 6) ? COLORS.data3 : COLORS.data1;
+      });
+
+      if (chartBank) {
+        chartBank.destroy();
+      }
+
+      chartBank = new Chart(canvas.getContext('2d'), {
+        type: 'bar',
+        data: {
+          labels: bankLabels,
+          datasets: [{
+            label: `揭露機率平均差異（百分點）`,
+            data: ds.values,
+            backgroundColor: barColors,
+            borderWidth: 0,
+            borderRadius: 2
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          indexAxis: 'y',
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                label: function(ctx) {
+                  return `平均差異: +${ctx.parsed.x.toFixed(2)} 個百分點`;
+                }
+              }
+            }
+          },
+          scales: {
+            x: {
+              beginAtZero: true,
+              suggestedMax: 8.5,
+              grid: { color: COLORS.grid },
+              ticks: {
+                color: COLORS.muted,
+                font: { family: COLORS.fontLabel, size: 12 }
+              },
+              title: {
+                display: true,
+                text: `平均揭露差異（Percentage points, PLOS ONE 2023 Table 9）`,
+                color: COLORS.muted,
+                font: { family: COLORS.fontLabel, size: 12 }
+              }
+            },
+            y: {
+              grid: { display: false },
+              ticks: {
+                color: COLORS.text,
+                font: { family: COLORS.fontLabel, size: 12 }
+              }
+            }
+          }
+        }
+      });
+    }
+
+    function setBankGroup(groupKey) {
+      var map = { full: 'btn-bank-full', y2017: 'btn-bank-2017', y2021: 'btn-bank-2021' };
+      Object.keys(map).forEach(function(k) {
+        var btn = document.getElementById(map[k]);
+        if (btn) btn.classList.toggle('is-selected', k === groupKey);
+      });
+      renderBankChart(groupKey);
+    }
+
+    // --- Section 04: NotebookLM 5-Round Conversation Explorer ---
+    var nblmRounds = [
+      {
+        tag: `第 01 輪｜聚焦文獻：Keeley et al. (2026) × Chua (2022)`,
+        question: `提問：為什麼同樣是依循 TCFD 架構揭露，市場對「質化敘述」與「量化指標」的反應落差如此巨大？`,
+        answer: `綜合兩篇核心文獻，企業在導入初期（如 Chua 文獻中企業編製者 Ramana James 所述）往往僅能提出高層次、概略性的文字風險描述，這類質化敘述既缺乏跨企業可比性，也容易被投資人視為缺乏承諾成本的「漂綠」訊號。Keeley 等人（2026）於日本 Prime Market 的實證進一步驗證了這項推論：純質化的「財務影響敘述」甚至對 ROA 呈現顯著負向關聯（−0.6675*），唯有提供具體的「貨幣價值估計」（+1.0031*）與「轉型風險量化數據」（+0.9230*），才真正能減少資訊不對稱並轉化為財務表現。`,
+        takeaway: `推進成果：確立本報告主軸為「資訊型態（質化 vs. 量化）決定資本市場定價效果」，並以此串聯文獻一與文獻二的理論對話。`
+      },
+      {
+        tag: `第 02 輪｜聚焦文獻：Chua (2022) 三方觀點 × Keeley et al. (2026)`,
+        question: `提問：Chua（2022）文中確信業者（Adrian King）強調的「確信水準落差」，與 Keeley 等人發現的「三年反應滯後期」之間有何邏輯關聯？`,
+        answer: `確信業者 Adrian King 指出，傳統財務報表享有「合理確信」，但多數 TCFD 與永續報告僅有「有限確信」，加上 TCFD 11 項揭露含括前瞻性情境假設，驗證難度極高。這恰好解釋了 Keeley 等人（2026）在實證中觀察到的關鍵現象：即使企業揭露了量化指標或 Scope 3 排放成果，資本市場並不會在當年度立即調高企業估值，而是呈現約「第 3 年」才顯著反應的滯後效果——因為投資人與放款人採取謹慎觀望態度，需要多期連續報導與時間驗證，才能彌補早期有限確信下的信任落差。`,
+        takeaway: `推進成果：成功將老師期中特別提醒的「學者、企業端、確信業者三方觀點」，與核心文獻一的實證時間滯後效應建立因果解釋橋樑。`
+      },
+      {
+        tag: `第 03 輪｜聚焦文獻：Rehman et al. (2023) × Keeley et al. (2026)`,
+        question: `提問：企業承擔盤查與揭露成本（如重大性產業揭露 Scope 3 短期 ROA 下滑）背後的財務誘因為何？不同金融市場環境會有差異嗎？`,
+        answer: `Rehman 等人（2023）針對 35 國 24,253 筆觀察值的跨國研究提供了關鍵機制解答：企業揭露碳排放的重要驅動力之一來自「淨外部融資需求（NEF）」。當內部資金不足以支應投資或股利時，企業需要向債權與股權市場籌資，因此更有動機透過碳揭露降低資訊不對稱、換取較低的 WACC。值得注意的是，在金融市場品質較弱（存在制度空隙）的國家，單純揭露碳排就能建立稀缺聲譽而壓低 WACC；而在金融品質高的成熟市場（類似 Keeley 研究的日本市場），單靠寬泛揭露不夠，必須結合高外部融資承諾與可驗證的實質減排績效（如 SASB 重大產業的 Scope 3 實績使 CoE 顯著下降 −0.7953*），才足以打動市場。`,
+        takeaway: `推進成果：補齊了從「企業融資動機（NEF）」到「資金成本下降（CoE / WACC）」的中介與國別制度調節邏輯。`
+      },
+      {
+        tag: `第 04 輪｜聚焦文獻：PLOS ONE (2023) × Tumewang (2025)`,
+        question: `提問：如果實證已證明量化揭露有助於降低融資成本，為何現實中仍存在大量「挑櫻桃式揭露（Cherry-picking）」與漂綠爭議？`,
+        answer: `Tumewang（2025）回顧 230 篇 TCFD 文獻與 PLOS ONE（2023）運用 ClimateBERT 分析 188 家銀行的實證均指向同一根源：在自願性與準則語意尚具模糊重疊的時期，揭露敏感資訊存在專有競爭成本與訴訟風險。因此銀行雖踴躍揭露碳足跡（MT.1.1 增幅達 +4.06 個百分點）與一般治理條文（GO.1 +3.59），卻普遍迴避最核心的「氣候情境模型應用」（ST.1.5 僅 +0.50）與「氣候績效連結高階薪酬」（MT.1.2 僅 +0.63）。這證實了若缺乏強制性與標準化規範，企業極易選擇成本低、非重大性的項目做表面合規。`,
+        takeaway: `推進成果：以具體的 NLP 銀行實證數據（Table 9）具象化「資訊品質落差」，強化由 TCFD 過渡至強制性 IFRS S2 的政策正當性。`
+      },
+      {
+        tag: `第 05 輪｜聚焦文獻：五篇全體文獻 × ERP 財務會計課程脈絡`,
+        question: `提問：綜合五篇文獻的研究限制與缺口，本組可提出哪些銜接 ERP 財務會計模組與 IFRS S2 的未來研究方向？`,
+        answer: `Tumewang（2025）明確指出既有研究過度集中少數已開發國家、缺乏會計基礎指標（ROA/ROE）、盈餘管理、稅務規劃與氣候治理確信的深入檢驗；Keeley 等人（2026）亦建議未來應跨出日本市場檢驗不同監管體制下的效果。結合本課程之 ERP 財務會計視角，未來可探討：(1) 企業在 ERP 系統中整合碳會計與財務帳務後，如何縮短 Scope 3 數據蒐集時間並降低盤查對短期 ROA 的負面衝擊；(2) 當 IFRS S2 上路並逐步強化外部確信至合理確信水準時，是否能縮短資本市場對氣候揭露的三年驗證滯後期。`,
+        takeaway: `推進成果：完成兼具學術缺口銜接與 ERP 實務價值的「新研究方向」與「學習心得」收尾，形成完整閉環。`
+      }
+    ];
+
+    function selectRound(idx) {
+      var r = nblmRounds[idx];
+      if (!r) return;
+      for (var i = 0; i < nblmRounds.length; i++) {
+        var btn = document.getElementById('round-btn-' + i);
+        if (btn) btn.classList.toggle('is-selected', i === idx);
+      }
+      var tagEl = document.getElementById('dlg-tag');
+      var qEl = document.getElementById('dlg-question');
+      var aEl = document.getElementById('dlg-answer');
+      var tEl = document.getElementById('dlg-takeaway');
+      if (tagEl) tagEl.textContent = r.tag;
+      if (qEl) qEl.textContent = r.question;
+      if (aEl) aEl.textContent = r.answer;
+      if (tEl) tEl.textContent = r.takeaway;
+    }
+
+    // --- TOC Active Section Tracking ---
+    function setupScrollSpy() {
+      var links = document.querySelectorAll('.toc-link');
+      var sections = ['overview', 'paper-1', 'paper-2', 'synthesis', 'notebooklm'].map(function(id) {
+        return document.getElementById(id);
+      }).filter(Boolean);
+
+      if (!('IntersectionObserver' in window) || sections.length === 0) return;
+
+      var observer = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            var id = entry.target.getAttribute('id');
+            links.forEach(function(link) {
+              var href = link.getAttribute('href');
+              link.classList.toggle('is-active', href === '#' + id);
+            });
+          }
+        });
+      }, { rootMargin: '-20% 0px -65% 0px', threshold: 0.05 });
+
+      sections.forEach(function(sec) { observer.observe(sec); });
+    }
+
+    // --- Initialize on DOM Ready ---
+    document.addEventListener('DOMContentLoaded', function() {
+      renderKeeleyChart();
+      renderBankChart('full');
+      selectRound(0);
+      setupScrollSpy();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    });
+  </script>
+</body>
+</html>
